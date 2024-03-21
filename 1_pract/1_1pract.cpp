@@ -30,24 +30,41 @@ class List {
     int size;
 
 public:
+    //Конструктор.
     List() : head(nullptr), size(0) {}
+    //Деструктор.
     ~List() { clear(); }
 
+    //Функция добавления элемента в конец.
     void push_back(const Type& value);
+    //Функция получения длины списка.
     int GetSize() const { return size; }
+    //Перегруженный оператор(по аналогии с массивом).
     Type& operator[](int index);
+    //Функция удаления элемента в начале.
     void pop_front();
+    //Функция удаления элемента в конце.
     void pop_back();
+    //Функция отчистки/удаления всего списка.
     void clear();
+    //Функция вставки элемента по индексу.
     void insert(const Type& value, int index);
+    //Функция удаления элемента по индексу.
     void removeAt(int index);
+    //Функция отображения списка.
     void get_table() const;
+    //Функция посика по ключам (возраст и цена).
     void f_age_price(const int age, int price) const;
+    //Функция поиска самого дорого элемента.
     void exp_toy() const;
+    //Функция сохранения изменений в файл.
     void sfile(const string& file_name) const;
+   //Функция заполнения списка данными из бинарного файла.
     void lfile(const string& file_name);
 };
 
+
+//Функция добавления элемента в конец.
 template<class Type>
 void List<Type>::push_back(const Type& value) {
     if (head == nullptr)
@@ -61,6 +78,8 @@ void List<Type>::push_back(const Type& value) {
     size++;
 }
 
+
+//Перегруженный оператор(по аналогии с массивом).
 template<class Type>
 Type& List<Type>::operator[](int index) {
     if (index < 0 || index >= size)
@@ -71,6 +90,8 @@ Type& List<Type>::operator[](int index) {
     return current->data;
 }
 
+
+//Функция удаления элемента в начале.
 template<class Type>
 void List<Type>::pop_front() {
     if (head == nullptr)
@@ -81,6 +102,8 @@ void List<Type>::pop_front() {
     size--;
 }
 
+
+//Функция удаления элемента в конце.
 template<class Type>
 void List<Type>::pop_back() {
     if (head == nullptr)
@@ -99,6 +122,8 @@ void List<Type>::pop_back() {
     size--;
 }
 
+
+//Функция отчистки/удаления всего списка.
 template<class Type>
 void List<Type>::clear() {
     while (head != nullptr)
@@ -124,6 +149,7 @@ void List<Type>::insert(const Type& value, int index) {
 }
 
 
+//Функция удаления элемента по индексу.
 template<class Type>
 void List<Type>::removeAt(int index) {
     if (index >= size || index < 0)
@@ -141,7 +167,8 @@ void List<Type>::removeAt(int index) {
     size--;
 }
 
-//Функция вывода содержимого списка.
+
+//Функция отображения списка.
 template<class Type>
 void List<Type>::get_table() const {
     int k = 0;
@@ -157,6 +184,8 @@ void List<Type>::get_table() const {
     }
 }
 
+
+//Функция посика по ключам (возраст и цена).
 template<class Type>
 void List<Type>::f_age_price(const int age, int price) const {
     system("clear");
@@ -205,6 +234,7 @@ void List<Type>::exp_toy() const {
 }
 
 
+//Функция поиска самого дорого элемента.
 template<class Type>
 void List<Type>::sfile(const string& file_name) const {
     ofstream file(file_name, ios::binary);
@@ -213,7 +243,7 @@ void List<Type>::sfile(const string& file_name) const {
         return;
     }
     Node* current = head;
-    while (current != nullptr) {
+    while (current != nullptr){
         file.write(reinterpret_cast<const char*>(&current->data), sizeof(Type));
         current = current->next;
     }
