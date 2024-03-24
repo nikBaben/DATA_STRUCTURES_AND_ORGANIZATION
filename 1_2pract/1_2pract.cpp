@@ -8,109 +8,108 @@
 using namespace std;
 
 
-
-template<typename T>
-class tdeque {
-    struct node {
+//Дэк.
+template<typename Type>
+class Deque {
+    struct node{
         node* next, *prev;
-        T val;
-        node(const T& v):next(NULL), prev(NULL), val(v){}
+        Type value;
+        node(const Type& v):next(NULL), prev(NULL), value(v){}
     };
-private:
-    node*  hd, *tl;
-    size_t cnt;
-public:
-    tdeque(void):hd(NULL), tl(NULL), cnt(0){}
-    ~tdeque(){ clear(); }
-    //Конструктор перемещения.
-    tdeque(tdeque&& other) {
-        hd = other.hd;
-        tl = other.tl;
-        cnt = other.cnt;
-        other.hd = other.tl = other.cnt = 0;
-    }
-    tdeque(const tdeque&);
-    tdeque& operator = (const tdeque&);
 
-    //добавить в начало дека
-    void add_left(const T& v){
+    private:
+    node*  head, *tail;
+    size_t size;
+
+    public:
+    Deque(void):head(NULL), tail(NULL), size(0){}
+    ~Deque(){ clear(); }
+ 
+    Deque(const Deque&);
+    Deque& operator = (const Deque&);
+
+    //добавить в начало дека.
+    void add_left(const Type& v){
         node* p = new node(v);
-        if(hd == NULL)
-            hd = tl = p;
+        if(head == NULL)
+            head = tail = p;
         else {
-            p->next  = hd;
-            hd->prev = p;
-            hd = p;
+            p->next = head;
+            head->prev = p;
+            head = p;
         }
-        ++cnt;
+        ++size;
     }
  
-    //добавить в конец дека
-    void add_rigth(const T& v){
+
+    //добавить в конец дека.
+    void add_rigth(const Type& v){
         node* p = new node(v);
-        if(hd == NULL)
-            hd = tl = p;
+        if(head == NULL)
+            head = tail = p;
         else {
-            p->prev  = tl;
-            tl->next = p;
-            tl = p;
+            p->prev = tail;
+            tail->next = p;
+            tail = p;
         }
-        ++cnt;
+        ++size;
     }
  
-    //удаление первого элемента
-    void pop_front(void){
+    //удаление левого элемента.
+    void pop_left(void){
         node* t;
-        if(hd != NULL){
-            t  = hd;
-            hd = hd->next;
+        if(head != NULL){
+            t  = head;
+            head = head->next;
             delete t;
-            if(hd == NULL)
-                tl = NULL;
+            if(head == NULL)
+                tail = NULL;
             else
-                hd->prev = NULL;
-            --cnt;
+                head->prev = NULL;
+            --size;
         }
     }
  
-    //удаление последнего элемента
-    void pop_back(void){
+    //удаление правого элемента.
+    void pop_rigth(void){
         node* t;
-        if(tl != NULL){
-            t  = tl;
-            tl = tl->prev;
+        if(tail != NULL){
+            t  = tail;
+            tail = tail->prev;
             delete t;
-            if(tl == NULL)
-                hd = NULL;
+            if(tail == NULL)
+                head = NULL;
             else
-                tl->next = NULL;
-            --cnt;
+                tail->next = NULL;
+            --size;
         }
     }
  
-    //удаление всех
+    //удаление всех элементов.
     void clear(void){
         node* t;
-        while(hd != NULL){
-            t  = hd;
-            hd = hd->next;
+        while(head != NULL){
+            t  = head;
+            head = head->next;
             delete t;
         }
-        tl  = NULL;
-        cnt = 0;
+        tail  = NULL;
+        size = 0;
     }
- 
-
-    T& front(void) { return hd->val; }
-    T& back(void)  { return tl->val; }
-    void printstack(void) { 
-        if(hd != NULL){
-            node *temp_head = hd ;
-            for(int i =0;i<cnt;i++){
-                cout << front() << " ";
-                hd = hd->next;
-            };
-            hd = temp_head;
+    
+    //Самый левый элемент.
+    Type& left(void)  { return head->value; }
+    //Самый правый элемент.
+    Type& right(void)   { return tail->value; }
+    //Вывод всех элементов.
+    void printDeque(void) { 
+        if(head != NULL){
+            node *temp_head = head;
+            for(int i =0;i<size;i++){
+                cout << left() << " ";
+                head = head->next;
+            }
+            head = temp_head;
             cout << endl;
         }
         else{
@@ -118,22 +117,17 @@ public:
         }
 
     }
-    const T& front(void) const { return hd->val; }
-    const T& back(void)  const { return tl->val; }
-    bool   empty(void) const { return (hd == NULL); }
-    size_t size(void)  const { return cnt; }
+    const   Type& left(void) const { return head->value;}
+    const   Type& right(void)  const { return tail->value;}
+    bool    empty(void) const { return (head == NULL); }
+    size_t  sizeDeque(void)  const { return size;}
 };
 
 
 
 
 
-
-
-
-
-
-
+//Вспомогательный список.
 template<class Type>
 class List {
     class Node {
@@ -286,10 +280,44 @@ void List<Type>::removeAt(int index) {
 }
 
 
+//Функция поедания блинов.
+int eat(Deque<string> &pancake, int maxi,int side){
+    if(side){
+        if((pancake.sizeDeque() >0) && (maxi > 0)){
+        cout << "Внук съел блин с рисунком: " << pancake.left()<< endl;
+        pancake.pop_left(); 
+        maxi-=1;
+        }
+    }
+    else{
+        if((pancake.sizeDeque() >0) && (maxi > 0)){
+        cout << "Внук съел блин с рисунком: " << pancake.right()<< endl;
+        pancake.pop_rigth(); 
+        maxi-=1;
+        }
+    }
+    return maxi;
+}
+
+//Функция приготовления блинов.
+void add_pancake(Deque<string> &pancake, List <string> &artpancake,int maxi,int randNum,int side){
+    if(side){
+        if((pancake.sizeDeque() < 50)  && (maxi > 0)){
+        pancake.add_left(artpancake[randNum]);
+        cout << "бабушка испекла блин: "<< pancake.left() <<"\n" <<endl;
+        }
+    }
+    else{
+        if((pancake.sizeDeque() < 50)  && (maxi > 0)){
+        pancake.add_rigth(artpancake[randNum]);
+        cout << "бабушка испекла блин: "<< pancake.right() <<"\n" <<endl;
+        }
+    }
+
+}
 
 
 int main(){
-
 
     int grandsons;
     List <string> artpancakes; 
@@ -306,7 +334,7 @@ int main(){
     
 
     int randNum;
-    tdeque <string> pancakes;
+    Deque <string> pancakes;
     for(int i = 0; i < 25; i++){
         randNum = rand() % (2 - 0 + 1) + 0;
         pancakes.add_rigth(artpancakes[randNum]);
@@ -318,48 +346,20 @@ int main(){
         }
     }
     cout << "\nБабушка испекла 25 блинов:\n(правый край самый последний испеченный блин)"<<endl;
-    pancakes.printstack();
+    pancakes.printDeque();
     cout << endl;
     int i = 0;
     cout << "Внуки пришли к столу" << endl;
-    while((pancakes.size() >0 )&& (i < grandsons) && (pancakes.size() < 50)){
+    while((pancakes.sizeDeque() >0 )&& (i < grandsons) && (pancakes.sizeDeque() < 50)){
         int maxi = max_eat[i];
-        while((maxi > 0) && (pancakes.size() > 0)){
+        while((maxi > 0) && (pancakes.sizeDeque() > 0)){
             randNum = rand() % (2 - 0 + 1) + 0;
-            if((pancakes.size() >0) && (maxi > 0)){
-                cout << "Внук съел блин с рисунком: " << pancakes.front()<< endl;
-                pancakes.pop_front(); 
-                maxi-=1;
-            }
-            if((pancakes.size() > 0) && (maxi > 0)){
-                cout << "Внук съел блин с рисунком: " << pancakes.front()<< endl;
-                pancakes.pop_front();
-                cout << endl;
-                maxi-=1;
-            }
-            if((pancakes.size() < 50)  && (maxi > 0))
-            {
-                pancakes.add_left(artpancakes[randNum]);
-                cout << "бабушка испекла блин: "<< pancakes.front() <<"\n" <<endl;
-            }
-
-            if((pancakes.size() >0 ) && (maxi > 0)){
-                cout << "Внук съел блин с рисунком: " << pancakes.back()<< endl;;
-                pancakes.pop_back();
-                maxi -=1;
-            }
-            if((pancakes.size() >0 ) && (maxi > 0)){
-                cout << "Внук съел блин с рисунком: " << pancakes.back()<< endl;;
-                pancakes.pop_back();
-                maxi -=1;
-            }
-            if((pancakes.size() < 50) && (maxi > 0))
-            {
-                pancakes.add_rigth(artpancakes[randNum]);
-                cout << "\nБабушка испекла блин: "<< pancakes.back() << "\n"<<endl;
-            }
-
-           
+            maxi = eat(pancakes, maxi,1);
+            maxi = eat(pancakes, maxi,1);
+            add_pancake(pancakes,artpancakes,maxi,randNum,1);
+            maxi = eat(pancakes, maxi,0);
+            maxi = eat(pancakes, maxi,0);
+            add_pancake(pancakes,artpancakes,maxi,randNum,0);          
         }
         if(maxi == 0){
             cout << "Внук " << i+1 << " Полностью наелся" << endl; 
@@ -373,11 +373,11 @@ int main(){
     if(i != grandsons){
         cout << "Внукам не хватило блинов" << endl;
     }
-    if( pancakes.size() < 0){
+    if( pancakes.sizeDeque() < 0){
         cout<<"Блинов не осталось(" << endl;
     }
     else{
-        cout << "Осталось " <<pancakes.size()<< " блинов" << endl;
+        cout << "Осталось " <<pancakes.sizeDeque()<< " блинов" << endl;
     }
     return 0;
 }
