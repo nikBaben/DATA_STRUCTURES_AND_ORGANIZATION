@@ -1,6 +1,5 @@
 #include <iostream>
 #include <string> 
-#include <vector>
 #include <iomanip>
 #include <sstream>
 #include <ctime>
@@ -302,13 +301,13 @@ int eat(Deque<string> &pancake, int maxi,int side){
 //Функция приготовления блинов.
 void add_pancake(Deque<string> &pancake, List <string> &artpancake,int maxi,int randNum,int side){
     if(side){
-        if((pancake.sizeDeque() < 50)  && (maxi > 0)){
+        if((pancake.sizeDeque() < 50)){
         pancake.add_left(artpancake[randNum]);
         cout << "бабушка испекла блин: "<< pancake.left() <<"\n" <<endl;
         }
     }
     else{
-        if((pancake.sizeDeque() < 50)  && (maxi > 0)){
+        if((pancake.sizeDeque() < 50)){
         pancake.add_rigth(artpancake[randNum]);
         cout << "бабушка испекла блин: "<< pancake.right() <<"\n" <<endl;
         }
@@ -319,10 +318,11 @@ void add_pancake(Deque<string> &pancake, List <string> &artpancake,int maxi,int 
 
 int main(){
 
-    int grandsons;
-    List <string> artpancakes; 
-    List <int> max_eat;
+    int grandsons;              //Кол-во внуков.
+    List <string> artpancakes;  //Список с возможнымии рисунками блинов.
+    List <int> max_eat;         //Список сколько блинов хочет съесть каждый внук.
 
+    //Заполнение списка возмодными рисунками.
     artpancakes.push_back("цветочек");
     artpancakes.push_back("котенок");
     artpancakes.push_back("грибочек");
@@ -330,11 +330,15 @@ int main(){
     cout << "\nВведите количество внуков у бабушки: ";
     cin >> grandsons;
 
+    //Для генерации случайных чисел.
     srand(time(NULL));
     
 
+    /*Заполенение дэка блинами, которые испекла бабушка.
+    Заполенение списка кто сколько блинов хочет съесть.
+    */
     int randNum;
-    Deque <string> pancakes;
+    Deque <string> pancakes; //Дэк с блинами.
     for(int i = 0; i < 25; i++){
         randNum = rand() % (2 - 0 + 1) + 0;
         pancakes.add_rigth(artpancakes[randNum]);
@@ -345,14 +349,18 @@ int main(){
             cout << "Внук "<< i+1 << " хочет съесть "<< max << " блинов"<< endl;
         }
     }
+
     cout << "\nБабушка испекла 25 блинов:\n(правый край самый последний испеченный блин)"<<endl;
     pancakes.printDeque();
     cout << endl;
     int i = 0;
+
+
+    //Основной алгоритм программы.
     cout << "Внуки пришли к столу" << endl;
     while((pancakes.sizeDeque() >0 )&& (i < grandsons) && (pancakes.sizeDeque() < 50)){
         int maxi = max_eat[i];
-        while((maxi > 0) && (pancakes.sizeDeque() > 0)){
+        while((maxi > 0) && (pancakes.sizeDeque() > 0)&& (pancakes.sizeDeque() < 50)){
             randNum = rand() % (2 - 0 + 1) + 0;
             maxi = eat(pancakes, maxi,1);
             maxi = eat(pancakes, maxi,1);
