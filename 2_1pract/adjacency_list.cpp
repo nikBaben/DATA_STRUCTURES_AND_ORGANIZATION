@@ -243,10 +243,11 @@ int main(int argc, char *argv[]){
 	//Алгоритм дейкстры.
 	cout << "Матрица кратчайших путей: " << endl;
 	for (int i = 0;i<nodes;i++){
+		cout << "X" <<i+1<< " ";
 		Vector<int> shortestPath = dijkstra(graph,i);
 		for (auto val:shortestPath){
 			if (val!=INT_MAX){
-				cout << val << ' ';
+				cout << setw(2)<< val << ' ';
 				sum+=val;
 			} 
 			else cout << "none ";
@@ -259,7 +260,7 @@ int main(int argc, char *argv[]){
 		cout << "\n";
 	}
 
-	cout << "Лучше всего устроить Континентальный Купеческий Конгресс в стране №" << name << endl;
+	cout << "Лучше всего устроить Континентальный Купеческий Конгресс в стране №" << name+1 << endl;
 	cout << "Расходы на пересичение из этой страны в остальные " << min << endl; 
 	return 0;
 }

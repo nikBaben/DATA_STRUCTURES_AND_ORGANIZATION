@@ -53,13 +53,19 @@ int main(int argc, char *argv[]){
     float C[size][size]; //Инцииализиурем матрицу смежности из файла.
 
     //Заполняем матрицу смежности данными из файла.
+    cout << "Матрица смежности графа: " << endl;
     for (int i=0; i<size; i++){
         for (int j=0; j<size; j++){
             file >> C[i][j];
             if (C[i][j] == 0){
                 C[i][j] = INT_MAX;
+                cout <<setw(5) << left << "oo" << " ";
+            }
+            else{
+                cout <<setw(5) << left<< C[i][j] << " ";
             }
         }
+        cout << endl;
     }
 
     float A[size][size];
@@ -67,14 +73,14 @@ int main(int argc, char *argv[]){
     int nullCounter=0, nullCounterMin = 10000, name;
       
     Floyd(size,(float*)C,(float*)A);
-    cout << "Матрица кратчайших путей: " << endl;
+    cout << "\nМатрица кратчайших путей: " << endl;
     for (int i=0; i<size; i++){
         for (int j=0; j<size; j++){
             if(A[i][j] == INT_MAX){
-                cout << "оо" << ' ';
+                cout << setw(5) << left<<"оо" << ' ';
             }
             else{
-                cout << A[i][j] << ' ';
+                cout<<setw(5) << left<< A[i][j] << ' ';
             }
         }
         cout << endl;
@@ -94,7 +100,7 @@ int main(int argc, char *argv[]){
         sum = 0;
     }
 
-    cout << "Лучше всего устроить Континентальный Купеческий Конгресс в стране №" << name << endl;
+    cout << "Лучше всего устроить Континентальный Купеческий Конгресс в стране №" << name+1 << endl;
     cout << "Расходы на пересичение из этой страны в остальные " << min << endl; 
     return 0;
 }
